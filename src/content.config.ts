@@ -24,10 +24,12 @@ const site = defineCollection({
       subline: z.string().includes('{year}'),
       primary: link,
       hint: z.string(),
+      dismissHint: z.string(),
     }),
     video: z.object({
       heading: z.string(),
       nowShowing: z.string(),
+      youtubeNote: z.string(),
       seeVideos: z.string(),
       showing: z.string(),
       showAll: z.string(),
@@ -43,6 +45,7 @@ const site = defineCollection({
       heading: z.string(),
       text: z.string(),
       skillsHeading: z.string(),
+      skillsHint: z.string(),
       skills: z.array(z.object({
         id: z.enum(['community', 'filming', 'editing', 'writing', 'camera', 'analytics']),
         name: z.string(),

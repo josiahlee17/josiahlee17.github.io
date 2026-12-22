@@ -179,7 +179,7 @@ function startWall() {
       let tone = p >= turn ? tones[i] : last[i];
       if (pointer && Math.hypot(x - pointer.x / cell, y - pointer.y / cell) < 7 - random(x >> 1, y >> 1) * 3) tone = 2 - tone;
       if (!tone && !edge) continue;
-      ctx.fillStyle = edge ? color.orange : paint[tone];
+      ctx.fillStyle = edge ? color.yellow : paint[tone];
       ctx.fillRect(x * cell, y * cell, cell + 0.5, cell + 0.5);
     }
   }

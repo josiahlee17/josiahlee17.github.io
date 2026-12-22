@@ -1,4 +1,4 @@
-import { color, fit, liquid, loop, noise, still } from './cells';
+import { color, fit, glow, liquid, loop, noise, random, still } from './cells';
 
 /**
  * Blue and navy territories that drift, keep clear of the words, part around the cursor and
@@ -54,6 +54,7 @@ export function startField(hero: HTMLElement) {
     ctx.fillRect(0, 0, width, height);
     const sign = cell * 0.13;
     const navy = new Uint8Array(cols * rows);
+    const yellow = new Uint8Array(cols * rows);
     const rings: number[] = [];
 
     for (let y = 0; y < rows; y++) {
@@ -73,19 +74,34 @@ export function startField(hero: HTMLElement) {
         }
         const on = level > 0.51;
         if (ring) rings.push(i);
-        else if (on) navy[i] = 1;
+        else if (on) {
+          navy[i] = 1;
+          // Small yellow pools inside the navy. They drift with it and never sit behind words.
+          if (!clear[i] && flood < 0.1 && noise(x * 0.3 + 40, y * 0.34, time * 0.16) > 0.74) yellow[i] = 1;
+        }
       }
     }
     liquid(ctx, navy, cols, cell, color.navy);
-    // The wave: loose orange beads with a glass one trailing each.
+    glow(ctx, cell * 0.6, () => liquid(ctx, yellow, cols, cell, color.yellow));
+    // One shape for the whole wave, so its light costs a single pass.
+    if (rings.length)
+      glow(ctx, cell * 0.7, () => {
+        ctx.fillStyle = color.yellow;
+        ctx.beginPath();
+        for (const i of rings) if (!clear[i]) ctx.roundRect((i % cols) * cell + 1, Math.floor(i / cols) * cell + 1, cell - 2, cell - 2, cell * 0.36);
+        ctx.fill();
+      });
+    // The wave: loose yellow beads with a glass one trailing each.
     for (const i of rings) {
       const [px, py] = [(i % cols) * cell, Math.floor(i / cols) * cell];
-      ctx.fillStyle = color.orange;
+      const strength = clear[i] ? 0.3 : 1; // faint behind words, so they stay readable
+      ctx.globalAlpha = strength;
+      ctx.fillStyle = color.yellow;
       ctx.beginPath();
       ctx.roundRect(px + 1, py + 1, cell - 2, cell - 2, cell * 0.36);
       ctx.fill();
       ctx.fillStyle = color.white;
-      ctx.globalAlpha = 0.5;
+      ctx.globalAlpha = 0.5 * strength;
       ctx.fillRect(px + cell * 0.24, py + cell * 0.18, cell * 0.36, cell * 0.1);
       ctx.globalAlpha = 1;
     }
@@ -97,7 +113,7 @@ export function startField(hero: HTMLElement) {
         if (clear[i]) continue;
         // Navy cells carry a play sign, blue cells a stop sign.
         const [cx, cy] = [px + cell / 2, py + cell / 2];
-        ctx.fillStyle = on ? color.blue : color.navy;
+        ctx.fillStyle = yellow[i] ? color.navy : !on ? color.navy : random(x, y) > 0.86 ? color.yellow : color.blue;
         if (on) {
           ctx.beginPath();
           ctx.moveTo(cx - sign, cy - sign * 1.2);

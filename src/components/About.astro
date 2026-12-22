@@ -19,10 +19,10 @@ const tools = a.tools.replace(/\.$/, '').split(', ');
   </div>
 
   <div class="skills glass">
-    <h3 class="skills-title">{a.skillsHeading}</h3>
+    <div class="skills-title"><h3>{a.skillsHeading}</h3><p>{a.skillsHint}</p></div>
     <div class="skill-list" role="tablist" aria-label={a.skillsHeading} aria-orientation="vertical">
       {skills.map((s, i) => (
-        <button type="button" role="tab" id={`tab-${s.id}`} data-skill={s.id} aria-controls={`skill-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.name}</button>
+        <button type="button" role="tab" id={`tab-${s.id}`} data-skill={s.id} aria-controls={`skill-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.name}<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" /></svg></button>
       ))}
     </div>
     <canvas class="skill-picture" aria-hidden="true"></canvas>

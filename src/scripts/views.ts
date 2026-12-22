@@ -13,7 +13,7 @@ const grounds: Record<string, [string, string]> = {
   home: [color.blue, color.white],
   about: [color.navy, color.white],
   work: [color.white, color.blue],
-  contact: [color.orange, color.navy],
+  contact: [color.yellow, color.navy],
 };
 let origin = { x: innerWidth / 2, y: innerHeight - 40 };
 let run = 0;
@@ -97,7 +97,7 @@ function wipe(id: string) {
         const size = cell * (0.35 + depth * 0.65);
         const inset = (cell - size) / 2;
         ctx.globalAlpha = depth * 0.95;
-        ctx.fillStyle = random(x, y) > 0.8 ? (ground === color.orange ? color.white : color.orange) : ground;
+        ctx.fillStyle = random(x, y) > 0.8 ? (ground === color.yellow ? color.blue : color.yellow) : ground;
         ctx.beginPath();
         ctx.roundRect(px + inset, py + inset, size, size, size * 0.34);
         ctx.fill();

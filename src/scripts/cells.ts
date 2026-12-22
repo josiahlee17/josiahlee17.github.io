@@ -5,7 +5,7 @@ export const color = {
   blue: token('--blue'),
   navy: token('--navy'),
   white: token('--white'),
-  orange: token('--orange'),
+  yellow: token('--yellow'),
 };
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -91,6 +91,15 @@ export function liquid(ctx: CanvasRenderingContext2D, on: ArrayLike<number>, col
   ctx.fill();
 }
 
+/** Runs a drawing step with a soft yellow light around whatever it fills. */
+export function glow(ctx: CanvasRenderingContext2D, size: number, paint: () => void) {
+  ctx.save();
+  ctx.shadowColor = color.yellow + '99';
+  ctx.shadowBlur = size * ctx.getTransform().a; // canvas shadows ignore the drawing scale
+  paint();
+  ctx.restore();
+}
+
 /** Covers a canvas in cells that clear one by one. share is how much of it starts covered. */
 export function cover(canvas: HTMLCanvasElement, share: number, length: number) {
   const { ctx, width, height } = fit(canvas);
@@ -105,7 +114,7 @@ export function cover(canvas: HTMLCanvasElement, share: number, length: number) 
       for (let x = 0; x < 16; x++) {
         const r = random(x, y) * 0.6 + (x / 16) * 0.4;
         if (r > p) continue;
-        ctx.fillStyle = p - r < 0.05 ? color.orange : r > 0.5 ? color.navy : color.blue;
+        ctx.fillStyle = p - r < 0.05 ? color.yellow : r > 0.5 ? color.navy : color.blue;
         ctx.fillRect(x * cell, y * cell, cell + 0.6, cell + 0.6);
       }
     requestAnimationFrame(frame);

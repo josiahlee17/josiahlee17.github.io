@@ -20,9 +20,11 @@ main:
     subline: "{year} Communication and Digital Media undergraduate at Singapore Institute of Technology, working towards a career in community relations and PR."
     primary: { label: View work, href: "#work" }
     hint: Click or tap the grid to send a wave through it
+    dismissHint: Dismiss tip
   video:
     heading: My works
     nowShowing: Now showing
+    youtubeNote: The Mothership videos on YouTube were originally posted on TikTok.
     seeVideos: See the {count} videos
     showing: "{skill}: showing {count} of {total} videos"
     showAll: Show all {total} videos
@@ -41,6 +43,7 @@ main:
     heading: About me
     text: Communication and Digital Media undergraduate working towards a career in public relations and marketing, with a focus on community relations in gaming. I started out at 10, making video game “Let’s Plays”, and have since produced videos for Mothership and The UrbanWire. As a Community Engagement Officer with the Singapore Police Force, I engaged Punggol residents, listened to their feedback and produced outreach videos.
     skillsHeading: Skills
+    skillsHint: Choose one to see how I used it
     skills:
       # match: words looked up in each video's role, so the counts stay correct
       - id: community

@@ -1,6 +1,6 @@
-import { color, fit, liquid, loop, noise, random, still } from './cells';
+import { color, fit, glow, liquid, loop, noise, random, still } from './cells';
 
-/** 16 by 16 pictures. # is white, o is orange. */
+/** 16 by 16 pictures. # is white, o is yellow. */
 const pictures: Record<string, string> = {
   community:
     '................/.##########...../.##########...../.##.##.##.#...../.##########...../.##########...../...##.........../...#..########../......########../......##.##.##../......########../......########../..........##..../...........#..../................/................',
@@ -34,7 +34,7 @@ export function startSkills() {
     const cell = width / SIZE;
     const rows = Math.ceil(height / cell);
     const top = Math.floor((rows - SIZE) / 2); // the panel can be taller than the picture
-    const [white, orange, navy] = [0, 1, 2].map(() => new Uint8Array(SIZE * rows));
+    const [white, yellow, navy] = [0, 1, 2].map(() => new Uint8Array(SIZE * rows));
     for (let i = 0; i < SIZE * rows; i++) {
       const [x, y] = [i % SIZE, Math.floor(i / SIZE)];
       const inside = y >= top && y < top + SIZE;
@@ -42,7 +42,7 @@ export function startSkills() {
       const turn = (x / SIZE) * 0.55 + random(x, y) * 0.45;
       const changing = progress < 1 && Math.abs(progress - turn) < 0.09;
       const mark = inside ? (progress >= turn ? next : shown)[i - top * SIZE] : '.';
-      if (changing || mark === 'o') orange[i] = 1;
+      if (changing || mark === 'o') yellow[i] = 1;
       else if (mark === '#') white[i] = 1;
       else if (noise(x * 0.24, y * 0.24, time * 0.35) > 0.6) navy[i] = 1;
     }
@@ -50,7 +50,7 @@ export function startSkills() {
     ctx.fillRect(0, 0, width, height);
     liquid(ctx, navy, SIZE, cell, color.navy);
     liquid(ctx, white, SIZE, cell, color.white);
-    liquid(ctx, orange, SIZE, cell, color.orange);
+    glow(ctx, cell * 0.6, () => liquid(ctx, yellow, SIZE, cell, color.yellow));
     if (progress === 1) shown = next;
   }
   const picture = loop(canvas, 18, draw);

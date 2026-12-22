@@ -1,7 +1,7 @@
 import { color, fit, still } from './cells';
 
 /**
- * The floating bar. Two drops live inside it: an orange one on the open section and a clear one
+ * The floating bar. Two drops live inside it: a yellow one on the open section and a clear one
  * that chases the cursor. Both stretch and blur with speed. The bar leans towards the cursor,
  * labels swell as it passes, and pixels light up around it.
  */
@@ -71,10 +71,18 @@ export function startIsland() {
       heat[i] *= 0.9;
       busy = true;
       ctx.globalAlpha = heat[i] * 0.75;
-      ctx.fillStyle = i % 5 ? color.white : color.orange;
+      ctx.fillStyle = i % 5 ? color.white : color.yellow;
       ctx.fillRect(cx, cy, cell - 1.5, cell - 1.5);
     }
     ctx.globalAlpha = 1;
+    // Keep the yellow drop clean: pixels stop at its edge, so its label stays readable.
+    if (bar.classList.contains('has-active')) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.roundRect(active.x - 3, 3, Math.max(0, active.w + 6), height - 6, height / 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
     if (busy || (mouse && !still())) requestAnimationFrame(frame);
     else running = false;
   }
