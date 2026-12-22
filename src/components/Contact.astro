@@ -22,6 +22,7 @@ const { contact: c, resume } = await getSite();
         </div>
       ))}
     </dl>
+    <p class="sr-only" id="copy-status" role="status"></p>
     <ul>
       {[...c.links, resume].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
@@ -33,15 +34,19 @@ const { contact: c, resume } = await getSite();
   startField(document.querySelector<HTMLElement>('#contact')!);
   const copy = document.querySelector<HTMLButtonElement>('#copy')!;
   const label = copy.innerHTML;
+  const status = document.querySelector<HTMLElement>('#copy-status')!;
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(copy.dataset.text!);
-      copy.textContent = copy.dataset.copied!;
+      copy.textContent = status.textContent = copy.dataset.copied!;
     } catch {
       // No clipboard access: select the address so it can be copied by hand.
       getSelection()!.selectAllChildren(copy.closest('div')!.querySelector('a')!);
       return;
     }
-    setTimeout(() => (copy.innerHTML = label), 2000);
+    setTimeout(() => {
+      copy.innerHTML = label;
+      status.textContent = '';
+    }, 2000);
   });
 </script>

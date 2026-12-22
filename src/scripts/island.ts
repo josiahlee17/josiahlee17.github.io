@@ -63,7 +63,7 @@ export function startIsland() {
     for (let i = 0; i < heat.length; i++) {
       const cx = (i % cols) * cell;
       const cy = Math.floor(i / cols) * cell;
-      if (mouse) {
+      if (mouse && !still()) {
         const d = Math.hypot(cx + 3 - mouse.x, cy + 3 - mouse.y);
         if (d < 46 && Math.random() < 0.1 * (1 - d / 46)) heat[i] = 1;
       }
