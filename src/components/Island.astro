@@ -1,12 +1,14 @@
 ---
 import { getSite } from '../lib';
+interface Props { section?: string }
+const { section } = Astro.props;
 const { nav, navLabel, resume, pause, play } = await getSite();
 ---
-<nav class="island glass" data-glass aria-label={navLabel}>
+<nav class:list={['island glass', section && 'has-active']} data-glass aria-label={navLabel}>
   <span class="drop drop-active" aria-hidden="true"></span>
   <span class="drop drop-hover" aria-hidden="true"></span>
   <canvas aria-hidden="true"></canvas>
-  {nav.map((n) => <a href={n.href} data-tab={n.href.split('#')[1]}><span>{n.label}</span></a>)}
+  {nav.map((n) => <a href={n.href} data-tab={n.href.split('#')[1]} aria-current={n.href.split('#')[1] === section ? 'true' : undefined}><span>{n.label}</span></a>)}
   <a class="island-resume" href={resume.href}><span>{resume.label}</span></a>
 </nav>
 <button id="motion" class="glass" data-glass type="button" aria-label={pause} data-pause={pause} data-play={play} hidden>

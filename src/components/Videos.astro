@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Heading from './Heading.astro';
 import VideoCard from './VideoCard.astro';
 import Photography from './Photography.astro';
+import Writing from './Writing.astro';
 import { getImage } from 'astro:assets';
 import { getSite } from '../lib';
 const { video } = await getSite();
@@ -36,6 +37,7 @@ const frames = await Promise.all(
   {featured.map((v) => <VideoCard video={v} featured />)}
   <div class="video-grid">{rest.map((v) => <VideoCard video={v} />)}</div>
   </div>
+  <Writing />
   <Photography />
 </section>
 

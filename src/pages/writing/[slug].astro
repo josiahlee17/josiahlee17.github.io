@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getArticles, getSite } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+const { article } = Astro.props;
+const { data: a } = article;
+const { name, writing } = await getSite();
+const { Content } = await render(article);
+---
+<Base title={`${a.title} | ${name}`} description={a.summary} article>
+  <article>
+    <header class="article-head">
+      <p><a href="/#work">{writing.back}</a></p>
+      <h1>{a.title}</h1>
+      <p class="label">{a.publisher}, <time datetime={a.date.toISOString().slice(0, 10)}>{formatDate(a.date)}</time></p>
+    </header>
+    <div class="article-body ambient light">
+      <canvas aria-hidden="true"></canvas>
+      <div class="prose"><Content /></div>
+      <p class="prose-end"><a class="button button-blue" href="/#work">{writing.back}</a></p>
+    </div>
+  </article>
+</Base>

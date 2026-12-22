@@ -1,4 +1,4 @@
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 
 /** Site copy, with {year} filled in from the single year-of-study field. */
 export async function getSite() {
@@ -16,3 +16,9 @@ export async function getSite() {
     },
   };
 }
+
+/** Newest first. Articles from the same day go by title. */
+export const getArticles = async () =>
+  (await getCollection('articles')).sort((a, b) => +b.data.date - +a.data.date || b.data.title.localeCompare(a.data.title));
+
+export const formatDate = (date: Date) => date.toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

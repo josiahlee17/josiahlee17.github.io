@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const link = z.object({ label: z.string(), href: z.string() });
@@ -37,6 +37,7 @@ const site = defineCollection({
       watchYoutube: z.string(),
       watchTiktok: z.string(),
     }),
+    writing: z.object({ heading: z.string(), back: z.string() }),
     photography: z.object({ heading: z.string(), button: z.string(), href: z.url(), alt: z.string() }),
     about: z.object({
       heading: z.string(),
@@ -91,4 +92,17 @@ const videos = defineCollection({
     }),
 });
 
-export const collections = { site, videos };
+const articles = defineCollection({
+  loader: glob({ pattern: '*.md', base: 'src/content/articles' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      publisher: z.string(),
+      date: z.coerce.date(),
+      cover: image(),
+      originalUrl: z.url().optional(),
+    }),
+});
+
+export const collections = { site, videos, articles };

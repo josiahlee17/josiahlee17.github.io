@@ -31,6 +31,7 @@ main:
     play: Play
     watchYoutube: Watch on YouTube
     watchTiktok: Watch on TikTok
+  writing: { heading: Writing, back: Back to my works }
   photography:
     heading: Photography
     button: See more on Instagram
