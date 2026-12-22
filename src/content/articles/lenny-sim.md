@@ -4,7 +4,6 @@ summary: "A profile of a 19-year-old who juggles business studies, a clothing br
 publisher: "HYPE (Ngee Ann Polytechnic)"
 date: 2023-05-17
 cover: ../../assets/articles/lenny-training.jpg
-originalUrl: https://hypesingapore.com/index.php/2023/05/17/lenny-sim-student-entrepreneur-muay-thai-fighter/
 ---
 
 JOSIAH LEE sits down with Lenny Sim to find out how he manages his studies, his business and his competitive Muay Thai hobby all at once.

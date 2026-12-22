@@ -73,7 +73,7 @@ function startFilter() {
   };
   // Opening Work from a skill shows that skill's videos. Opening it any other way shows all.
   let wanted: HTMLAnchorElement | undefined;
-  document.querySelectorAll<HTMLAnchorElement>('[data-match]').forEach((a) => a.addEventListener('click', () => (wanted = a)));
+  document.querySelectorAll<HTMLAnchorElement>('[data-match]').forEach((a) => a.addEventListener('click', (e) => (wanted = e.ctrlKey || e.metaKey || e.shiftKey ? undefined : a)));
   document.querySelector('#work')!.addEventListener('viewopen', () => {
     if (wanted) {
       show(wanted.dataset.match!.split('|'), wanted.dataset.skill);

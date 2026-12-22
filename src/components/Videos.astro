@@ -11,7 +11,7 @@ const videos = (await getCollection('videos')).sort((a, b) => a.data.order - b.d
 const featured = videos.filter((v) => v.data.featured);
 const proof = videos.find((v) => v.data.metrics);
 const rest = videos.filter((v) => !v.data.featured);
-// Upright videos do not fill the wide wall, so it uses the landscape ones.
+// Upright videos do not fill the wide wall. Abalones is one too: its still has blurred sides.
 const frames = await Promise.all(
   [...rest, ...featured].filter((v) => v.data.platform === 'youtube' && v.id !== 'abalones').map(async (v) => ({
     id: v.id,

@@ -11,7 +11,7 @@ const player = tiktok ? undefined : `https://www.youtube-nocookie.com/embed/${v.
 const Tag = tiktok ? 'a' : 'button';
 const attrs = tiktok ? { href: v.url } : { type: 'button' as const };
 ---
-<article class:list={['video', featured && 'video-featured', tiktok && 'video-tall']} id={`video-${id}`} data-role={v.role.toLowerCase()}>
+<article class:list={['video', featured && 'video-featured']} id={`video-${id}`} data-role={v.role.toLowerCase()}>
   <div class="player" data-player={player} data-title={v.title}>
     <Tag class="poster" {...attrs}>
       <span class="still"><Image

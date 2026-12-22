@@ -19,12 +19,7 @@ let origin = { x: innerWidth / 2, y: innerHeight - 40 };
 let run = 0;
 
 function mark(id: string) {
-  tabs.forEach((t) => {
-    const on = t.dataset.tab === id;
-    if (on) {
-      t.setAttribute('aria-current', 'page');
-    } else t.removeAttribute('aria-current');
-  });
+  tabs.forEach((t) => (t.dataset.tab === id ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
 }
 
 function swap(id: string, focus: boolean) {
@@ -125,7 +120,13 @@ export function startViews() {
   if (!views.length) return;
   history.scrollRestoration = 'manual';
   const first = known(location.hash) ?? 'home';
+  // The skip link must not change the hash, because the hash picks the view.
+  document.querySelector('.skip')!.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector<HTMLElement>('#main')!.focus();
+  });
   document.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // opens a new tab or window
     const link = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
     if (!link || link.pathname !== location.pathname || !known(link.hash)) return;
     const r = link.getBoundingClientRect();

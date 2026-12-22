@@ -110,7 +110,6 @@ const articles = defineCollection({
       publisher: z.string(),
       date: z.coerce.date(),
       cover: image(),
-      originalUrl: z.url().optional(),
     }),
 });
 

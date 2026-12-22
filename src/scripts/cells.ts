@@ -55,7 +55,7 @@ export function fit(canvas: HTMLCanvasElement) {
 }
 
 /** Fills the marked cells so neighbours melt together: round outer corners, filled inner ones. */
-export function liquid(ctx: CanvasRenderingContext2D, on: ArrayLike<number>, cols: number, cell: number, fill: string, top = 0) {
+export function liquid(ctx: CanvasRenderingContext2D, on: ArrayLike<number>, cols: number, cell: number, fill: string) {
   const rows = Math.ceil(on.length / cols);
   // A border one cell wide copies the nearest cell, so shapes run off the canvas.
   const w = cols + 2;
@@ -75,7 +75,7 @@ export function liquid(ctx: CanvasRenderingContext2D, on: ArrayLike<number>, col
     for (let x = 0; x < cols; x++) {
       const i = (y + 1) * w + x + 1;
       const px = x * cell;
-      const py = y * cell + top;
+      const py = y * cell;
       const left = grid[i - 1], right = grid[i + 1], up = grid[i - w], down = grid[i + w];
       if (grid[i]) {
         const [wide, tall] = [cell + (right ? 0.6 : 0), cell + (down ? 0.6 : 0)]; // hides seams

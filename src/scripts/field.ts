@@ -161,6 +161,10 @@ export function startField(hero: HTMLElement) {
     waves = [];
     measure();
     field.redraw();
-    setTimeout(measure, 1200); // once the letters have settled
+    // Once the letters have settled. Measuring clears the canvas, so draw it again.
+    setTimeout(() => {
+      measure();
+      field.redraw();
+    }, 1200);
   });
 }

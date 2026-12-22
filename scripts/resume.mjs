@@ -15,6 +15,7 @@ mkdirSync(OUT, { recursive: true });
 const pdf = await getDocument({ data: new Uint8Array(readFileSync('public/resume.pdf')), verbosity: 0 }).promise;
 const pages = [];
 const blocks = [];
+let source = '';
 for (let n = 1; n <= pdf.numPages; n++) {
   const page = await pdf.getPage(n);
   const view = page.getViewport({ scale: SCALE });
@@ -28,7 +29,7 @@ for (let n = 1; n <= pdf.numPages; n++) {
     .filter((a) => a.subtype === 'Link' && a.url)
     .map(({ url, rect: [x1, y1, x2, y2] }) => ({
       href: url,
-      label: url.replace(/^(mailto:|https?:\/\/)/, ''),
+      label: url.replace(/^(mailto:|https?:\/\/)|\/$/g, ''),
       style: `left:${((x1 / width) * 100).toFixed(2)}%;top:${((1 - y2 / height) * 100).toFixed(2)}%;width:${(((x2 - x1) / width) * 100).toFixed(2)}%;height:${(((y2 - y1) / height) * 100).toFixed(2)}%`,
     }));
   pages.push({ file: `page-${n}.png`, links });
@@ -53,6 +54,7 @@ for (let n = 1; n <= pdf.numPages; n++) {
   let section = n > 1; // everything above the first heading is the name and contact details
   for (const { y, parts } of lines) {
     const texts = parts.map((p) => p.text);
+    source += texts.join('');
     const [first] = parts;
     let block;
     if (first.size > body * 1.8) block = { type: 'name', text: texts.join(' ') };
@@ -73,5 +75,12 @@ for (let n = 1; n <= pdf.numPages; n++) {
     blocks.push(block);
   }
 }
+
+// Stop the build if a new layout loses words or a link, because phones and screen readers only get this text.
+const letters = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');
+if (letters(blocks.map((b) => b.text + (b.detail ?? '') + (b.date ?? '')).join('')) !== letters(source)) throw new Error('Resume: some words in the PDF are missing from the text version');
+for (const { label } of pages.flatMap((p) => p.links))
+  if (!blocks.some((b) => b.type === 'text' && b.text.includes(label))) throw new Error(`Resume: the link ${label} is not written out in the text`);
+
 writeFileSync(`${OUT}/resume.json`, JSON.stringify({ pages, blocks: blocks.map(({ y, ...b }) => b) }, null, 2));
 console.log(`Resume: ${pages.length} page(s), ${blocks.length} blocks of text`);
