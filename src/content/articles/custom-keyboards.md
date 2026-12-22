@@ -16,7 +16,7 @@ The clicking and clacking sounds of keyboards filled the air at Singapore’s hi
 
 Take a closer look and you will find different booths catered to custom mechanical keyboards, filled with vibrant colours of keyboards of various heights, shapes, and sizes.
 
-The term custom keyboard may be a rather new term to some. According to an [article by Yahoo News](https://sg.news.yahoo.com/choosing-custom-mechanical-gaming-membrane-keyboards-161920977.html#:~:text=A%20custom%20keyboard%20is%20a,to%20your%20needs%20and%20wants.) published in May 2022, a custom mechanical keyboard is a keyboard that allows you to customise it to your own preference. You can customise how it looks, feels, and sounds though changing the keycaps, switches, and more.
+The term custom keyboard may be a rather new term to some. According to an [article by Yahoo News](https://sg.news.yahoo.com/choosing-custom-mechanical-gaming-membrane-keyboards-161920977.html#:~:text=A%20custom%20keyboard%20is%20a,to%20your%20needs%20and%20wants.) published in May 2022, a custom mechanical keyboard is a keyboard that allows you to customise it to your own preference. You can customise how it looks, feels, and sounds through changing the keycaps, switches, and more.
 
 “COVID-19 hit, and then sales went (up),” he said with a grin on his face. Mr Raied Rahman, 32-year-old managing partner at [Mecha, Singapore’s first physical custom mechanical keyboard store](https://mecha.store/), said that there was a rise in interest in custom keyboards during the pandemic.
 
@@ -34,19 +34,19 @@ Mr Hui said he noted that more people of various ages have been involved in cust
 
 To many, custom keyboards are a special thing that may light up their day. Mr Zeyer Lee, an 18-year-old student from Nanyang Polytechnic, said that the reason why he chose custom keyboards is because they are aesthetically pleasing.
 
-Mr Lee spent a little over $200 on his keyboard. The high price maybe be a downside to this trend. Mr Rahman said that people may not be willing to fork out over $200 as they do not see the point of custom keyboards when there are cheaper alternatives, such as regular office keyboards found in tech stores.
+Mr Lee spent a little over $200 on his keyboard. The high price may be a downside to this trend. Mr Rahman said that people may not be willing to fork out over $200 as they do not see the point of custom keyboards when there are cheaper alternatives, such as regular office keyboards found in tech stores.
 
-Despite this, people would rather a custom mechanical keyboard than a generic office keyboard. Mr Lee says that despite the price, it was very much worth it, as it is much better than pre-built keyboards found in tech store.
+Despite this, people would rather have a custom mechanical keyboard than a generic office keyboard. Mr Lee says that despite the price, it was very much worth it, as it is much better than pre-built keyboards found in tech stores.
 
 “There is a freedom of choice,” said Mr Lee when asked what makes a custom keyboard attractive to him.
 
 Mr Hui likened the process of crafting a custom mechanical keyboard to “making a pair of glasses”, and that you can customise a keyboard to make it “suited to your own taste”.
 
-Another reason why more people are getting involved with custom mechanical keyboards as more people want to show their own personality through their setups through unique keycaps that may reflect themselves, says Mr Rahman.
+Another reason why more people are getting involved with custom mechanical keyboards is that they want to show their own personality through their setups, with unique keycaps that may reflect themselves, says Mr Rahman.
 
 This is a sentiment echoed by Mr Lee. “We spend a lot of time on our desks, so we want something that we would like to work with,” he said.
 
-Although the custom keyboard industry in Singapore saw a boom during the pandemic, both Mr Rahman noted a slowdown in 2022.
+Although the custom keyboard industry in Singapore saw a boom during the pandemic, both Mr Rahman and Mr Hui noted a slowdown in 2022.
 
 “People can go out, people can travel, so their disposable income goes into these activities,” Mr Rahman said.
 

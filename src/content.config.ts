@@ -18,6 +18,7 @@ const site = defineCollection({
     resume: link,
     reader: z.object({ download: z.string(), open: z.string(), close: z.string() }),
     nav: z.array(link),
+    sections: z.object({ about: z.string(), work: z.string(), intro: z.string(), videos: z.string() }),
     guide: z.object({ heading: z.string(), text: z.string(), dismiss: z.string() }),
     hero: z.object({
       line: z.string(),
@@ -30,6 +31,8 @@ const site = defineCollection({
     video: z.object({
       heading: z.string(),
       nowShowing: z.string(),
+      seeVideo: z.string(),
+      proof: z.string().includes('{role}'),
       youtubeNote: z.string(),
       seeVideos: z.string(),
       showing: z.string(),
@@ -47,6 +50,8 @@ const site = defineCollection({
       text: z.string(),
       skillsHeading: z.string(),
       skillsHint: z.string(),
+      skillsClose: z.string(),
+      skillsOpen: z.string(),
       skills: z.array(z.object({
         id: z.enum(['community', 'filming', 'editing', 'writing', 'camera', 'analytics']),
         name: z.string(),

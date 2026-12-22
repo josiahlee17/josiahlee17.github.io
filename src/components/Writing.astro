@@ -4,15 +4,15 @@ import { formatDate, getArticles, getSite } from '../lib';
 const { writing } = await getSite();
 const articles = await getArticles();
 ---
-<div class="writing">
-  <h3 class="big">{writing.heading}</h3>
+<div class="writing" data-part="writing">
+  <h2 class="big">{writing.heading}</h2>
   <ul>
     {articles.map(({ id, data: a }) => (
       <li>
         <a class="article-row glass poster" href={`/writing/${id}/`}>
           <span class="still"><Image src={a.cover} alt="" widths={[400, 640, 900]} sizes="(min-width: 800px) 27vw, 94vw" quality={74} /><canvas class="cover" aria-hidden="true"></canvas></span>
           <div class="article-text">
-            <h4>{a.title}</h4>
+            <h3>{a.title}</h3>
             <p>{a.summary}</p>
             <p class="label">{a.publisher}, <time datetime={a.date.toISOString().slice(0, 10)}>{formatDate(a.date)}</time></p>
           </div>

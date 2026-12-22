@@ -82,6 +82,18 @@ export function startSkills() {
     picture.redraw();
   });
 
+  // Close folds the panel down to its title. The section bar opens it again.
+  const toggle = root.querySelector<HTMLButtonElement>('.skills-toggle')!;
+  const fold = (closed: boolean) => {
+    if (closed === root.classList.contains('closed')) return;
+    const from = root.offsetHeight;
+    root.classList.toggle('closed', closed);
+    toggle.firstElementChild!.textContent = closed ? toggle.dataset.open! : toggle.dataset.close!;
+    if (!still()) root.animate([{ height: `${from}px` }, { height: `${root.offsetHeight}px` }], { duration: 380, easing: 'cubic-bezier(.2, .9, .25, 1)' });
+  };
+  toggle.addEventListener('click', () => fold(!root.classList.contains('closed')));
+  root.addEventListener('partopen', () => fold(false));
+
   root.classList.add('ready');
   panels.forEach((p, i) => (p.hidden = i > 0));
   tabs.forEach((t, i) => {

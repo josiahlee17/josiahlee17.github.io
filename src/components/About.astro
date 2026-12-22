@@ -13,13 +13,13 @@ const tools = a.tools.replace(/\.$/, '').split(', ');
 <section class="about block ambient" id="about" data-view aria-labelledby="about-heading">
   <canvas aria-hidden="true"></canvas>
   <Heading number="01" id="about-heading">{a.heading}</Heading>
-  <div class="intro-wrap">
+  <div class="intro-wrap" data-part="intro">
     <p class="label">{fullName}</p>
     <p class="intro">{a.text.split(' ').map((w) => <><span>{w}</span>{' '}</>)}</p>
   </div>
 
-  <div class="skills glass">
-    <div class="skills-title"><h3>{a.skillsHeading}</h3><p>{a.skillsHint}</p></div>
+  <div class="skills glass" data-part="skills">
+    <div class="skills-title"><h2>{a.skillsHeading}</h2><p>{a.skillsHint}</p><button type="button" class="skills-toggle" data-close={a.skillsClose} data-open={a.skillsOpen}><span>{a.skillsClose}</span><span class="sr-only"> {a.skillsHeading}</span><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" /></svg></button></div>
     <div class="skill-list" role="tablist" aria-label={a.skillsHeading} aria-orientation="vertical">
       {skills.map((s, i) => (
         <button type="button" role="tab" id={`tab-${s.id}`} data-skill={s.id} aria-controls={`skill-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.name}<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" /></svg></button>
@@ -39,33 +39,33 @@ const tools = a.tools.replace(/\.$/, '').split(', ');
     </div>
   </div>
 
-  <div class="tools">
-    <h3 class="sr-only">{a.toolsHeading}</h3>
+  <div class="tools" data-part="tools">
+    <h2 class="sr-only">{a.toolsHeading}</h2>
     <div class="ticker">
       {[0, 1, 2, 3].map((n) => <ul aria-hidden={n > 0 ? 'true' : undefined}>{tools.map((t) => <li>{t}</li>)}</ul>)}
     </div>
   </div>
 
   <div class="record">
-    <h3>{a.experienceHeading}</h3>
+    <h2 data-part="experience">{a.experienceHeading}</h2>
     <ul>
       {a.experience.map((e) => (
         <li>
           <p class="label">{e.dates}{e.tag && <span class="tag">{e.tag}</span>}</p>
-          <div><h4>{e.role}</h4><p class="place">{e.organisation}</p><p>{e.detail}</p></div>
+          <div><h3>{e.role}</h3><p class="place">{e.organisation}</p><p>{e.detail}</p></div>
         </li>
       ))}
     </ul>
-    <h3>{a.educationHeading}</h3>
+    <h2 data-part="education">{a.educationHeading}</h2>
     <ul>
       {a.education.map((e) => (
         <li>
           <p class="label">{e.dates}</p>
-          <div><h4>{e.title}</h4><p class="place">{e.place}</p>{e.detail && <p>{e.detail}</p>}</div>
+          <div><h3>{e.title}</h3><p class="place">{e.place}</p>{e.detail && <p>{e.detail}</p>}</div>
         </li>
       ))}
     </ul>
-    <h3>{a.gamesHeading}</h3>
+    <h2 data-part="games">{a.gamesHeading}</h2>
     <p class="line">{a.games}</p>
   </div>
 </section>

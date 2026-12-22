@@ -3,8 +3,8 @@ import { INSTAGRAM_FEED } from '../config';
 import { getSite } from '../lib';
 const { photography: p } = await getSite();
 ---
-<div class="photos" data-feed={INSTAGRAM_FEED} data-alt={p.alt}>
-  <h3 class="big"><a href={p.href}>{p.heading}</a></h3>
+<div class="photos" data-part="photos" data-feed={INSTAGRAM_FEED} data-alt={p.alt}>
+  <h2 class="big"><a href={p.href}>{p.heading}</a></h2>
   <ul class="photo-grid">{Array.from({ length: 6 }, () => <li></li>)}</ul>
   <a class="button button-blue" href={p.href}>{p.button}</a>
 </div>

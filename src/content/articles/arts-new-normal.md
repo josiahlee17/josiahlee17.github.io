@@ -16,7 +16,7 @@ Wong Lip Chin, [an artist based in Singapore](https://www.yeoworkshop.com/artist
 
 The COVID-19 pandemic set many people and businesses back, especially artists and art galleries. As artists and art galleries struggled to cope, a shining light emerged. The government announced the [Digital Presentation Grant](https://www.straitstimes.com/politics/more-than-60-projects-supported-by-digital-presentation-grant-for-the-arts-amid-covid-19) (DPG), a grant that helped artists convert their artworks for online exhibitions. 
 
-The pandemic caused the number of visual artists exhibitions, and visual arts exhibitions attendance, to decrease immensely. [According to data compiled through SingStat](https://tablebuilder.singstat.gov.sg/table/TS/M890761), the number of visual art exhibitions had a 52.7% decrease from 934 to 441 from 2019 to 2020, while the total attendance for visual art exhibitions had a 41.3% decrease from 26,428 to 15,505 from 2019 to 2020.
+The pandemic caused the number of visual arts exhibitions, and the number of days they ran, to decrease immensely. [According to data compiled through SingStat](https://tablebuilder.singstat.gov.sg/table/TS/M890761), the number of visual art exhibitions had a 52.8% decrease from 934 to 441 from 2019 to 2020, while the number of days for visual art exhibitions had a 41.3% decrease from 26,428 to 15,505 from 2019 to 2020.
 
 ![Two line charts of Singapore visual arts exhibitions and exhibition days from 2011 to 2020, both falling sharply in 2020](../../assets/articles/arts-chart.jpg)
 

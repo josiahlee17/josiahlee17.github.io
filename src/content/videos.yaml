@@ -9,7 +9,7 @@
   role: "Writing, filming, editing"
   thumbnail: ../assets/videos/hibiscus-sengkang-south.jpg
   metrics:
-    source: TikTok, as recorded on Josiah’s previous site
+    source: TikTok, as recorded on my previous site
     items:
       - { value: 235.5k, label: views }
       - { value: 12.4k, label: likes }

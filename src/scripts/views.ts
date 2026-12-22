@@ -34,10 +34,11 @@ function swap(id: string, focus: boolean) {
   scrollTo({ top: 0, behavior: 'instant' });
   const view = document.getElementById(id)!;
   if (focus) {
-    const heading = view.querySelector<HTMLElement>('h1, h2')!;
+    const heading = view.querySelector<HTMLElement>('h1')!;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
+  document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = id === 'home' || id === 'contact' ? color.blue : color.navy;
   view.dispatchEvent(new Event('viewopen'));
 }
 

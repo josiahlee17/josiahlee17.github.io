@@ -88,6 +88,14 @@ function startFilter() {
   });
 }
 
+/** Scrolls to a video's card, first showing all cards if a skill has filtered it out. */
+function goToVideo(id: string) {
+  const card = document.getElementById('video-' + id)!;
+  if (card.hidden) document.querySelector<HTMLButtonElement>('.showing button')!.click();
+  card.scrollIntoView({ block: 'center', behavior: still() ? 'instant' : 'smooth' });
+  card.querySelector<HTMLElement>('.poster')!.focus({ preventScroll: true });
+}
+
 /**
  * The wall: each still on a clear screen, with the same picture as living pixels behind it.
  * The cursor flips the pixels it passes over. Pictures change with a sideways motion blur.
@@ -106,6 +114,9 @@ function startWall() {
   let tones = new Uint8Array(); // 0 navy, 1 blue, 2 white
   let last = new Uint8Array();
   let changed = -9;
+  let held = -9; // when someone was last pointing at the screen
+  let shown = 0;
+  const mouse = matchMedia('(hover: hover)');
   let now = 0;
   let pointer: { x: number; y: number } | undefined;
 
@@ -137,6 +148,7 @@ function startWall() {
     image.src = frames[at].src;
   }
   image.onload = () => {
+    shown = at;
     title.textContent = frames[at].title;
     const old = screen.querySelector('img');
     const next = new Image(640, 360);
@@ -163,7 +175,9 @@ function startWall() {
     now = time;
     if (!width || !tones.length) return;
     const p = still() ? 2 : (time - changed) / 0.9;
-    if (time - changed > 5.5) {
+    // The picture waits while someone points at it, so a click never lands on the next video.
+    if (caption.matches(':focus-visible') || (mouse.matches && caption.matches(':hover'))) held = time;
+    if (time - Math.max(changed, held) > 5.5) {
       changed = time;
       load(at + 1);
     }
@@ -197,12 +211,7 @@ function startWall() {
   };
   box.addEventListener('pointermove', point);
   box.addEventListener('pointerleave', () => (pointer = undefined));
-  caption.addEventListener('click', () => {
-    const card = document.getElementById('video-' + frames[at].id)!;
-    if (card.hidden) document.querySelector<HTMLButtonElement>('.showing button')!.click();
-    card.scrollIntoView({ block: 'center', behavior: still() ? 'instant' : 'smooth' });
-    card.querySelector<HTMLElement>('.poster')!.focus({ preventScroll: true });
-  });
+  caption.addEventListener('click', () => goToVideo(frames[shown].id));
   document.querySelector('#work')!.addEventListener('viewopen', () => {
     measure();
     load(0);
@@ -211,6 +220,7 @@ function startWall() {
 
 export function startWorks() {
   startWall();
+  document.querySelectorAll<HTMLButtonElement>('.proof button').forEach((b) => b.addEventListener('click', () => goToVideo(b.dataset.video!)));
   startPlayers();
   startCovers();
   startFilter();

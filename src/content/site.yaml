@@ -2,7 +2,7 @@ main:
   name: Josiah Lee
   fullName: Josiah Lee Yue Herng
   title: Josiah Lee | Video and community portfolio
-  description: Videos, photography and community work by Josiah Lee, a Communication and Digital Media undergraduate in Singapore looking for internships in community relations, PR and media.
+  description: Videos, photography and community work by Josiah Lee, a Communication and Digital Media undergraduate in Singapore open to freelance video, writing and photography work.
   skipLink: Skip to content
   navLabel: Main
   pause: Pause motion
@@ -14,6 +14,7 @@ main:
     - { label: About, href: /#about }
     - { label: Work, href: /#work }
     - { label: Contact, href: /#contact }
+  sections: { about: About page sections, work: Work page sections, intro: Intro, videos: Videos }
   guide:
     heading: Getting around
     text: Use the bar below to open About, Work and Contact.
@@ -26,18 +27,20 @@ main:
     hint: Click or tap the grid to send a wave through it
     dismissHint: Dismiss tip
   video:
-    heading: My works
+    heading: My work
     nowShowing: Now showing
+    seeVideo: See this video
+    proof: "on TikTok for one Mothership video. My role: {role}."
     youtubeNote: The Mothership videos on YouTube were originally posted on TikTok.
     seeVideos: See the {count} videos
     showing: "{skill}: showing {count} of {total} videos"
     showAll: Show all {total} videos
-    roleLabel: Josiah’s role
+    roleLabel: My role
     publisherLabel: Publisher
     play: Play
     watchYoutube: Watch on YouTube
     watchTiktok: Watch on TikTok
-  writing: { heading: Writing, back: Back to my works }
+  writing: { heading: Writing, back: Back to my work }
   photography:
     heading: Photography
     button: See more on Instagram
@@ -45,9 +48,11 @@ main:
     alt: Instagram post by Josiah Lee, {date}
   about:
     heading: About me
-    text: Communication and Digital Media undergraduate working towards a career in public relations and marketing, with a focus on community relations in gaming. I started out at 10, making video game “Let’s Plays”, and have since produced videos for Mothership and The UrbanWire. As a Community Engagement Officer with the Singapore Police Force, I engaged Punggol residents, listened to their feedback and produced outreach videos.
+    text: I’m a Communication and Digital Media undergraduate working towards a career in public relations and marketing, with a focus on community relations in gaming. I started out at 10, making video game “Let’s Plays”, and have since produced videos for Mothership and The UrbanWire. As a Community Engagement Officer with the Singapore Police Force, I engaged Punggol residents, listened to their feedback and produced outreach videos.
     skillsHeading: Skills
     skillsHint: Choose one to see how I used it
+    skillsClose: Close
+    skillsOpen: Open
     skills:
       # match: words looked up in each video's role, so the counts stay correct
       - id: community
@@ -56,8 +61,8 @@ main:
         where: Singapore Police Force, Punggol NPC
       - id: filming
         name: Filming
-        evidence: Filmed videos for The UrbanWire, and supported shoots at Mothership.
-        where: The UrbanWire and Mothership
+        evidence: Filmed videos for Mothership and The UrbanWire.
+        where: Mothership and The UrbanWire
         match: [filming]
       - id: editing
         name: Editing
@@ -76,7 +81,7 @@ main:
         match: [host, on camera]
       - id: analytics
         name: SEO and analytics
-        evidence: Optimised the site’s SEO, updated it using WordPress, and reported monthly using Google Analytics.
+        evidence: Optimised the site’s SEO, updated the site using WordPress, and reported monthly using Google Analytics.
         where: The UrbanWire
     experienceHeading: Experience
     experience:
@@ -84,7 +89,7 @@ main:
         organisation: Singapore Police Force, Punggol NPC
         dates: Jul 2024 to May 2026
         tag: National Service
-        detail: Engaged residents on anti-crime measures and crime concerns, heard their feedback, and produced internal and external outreach videos for Punggol NPC.
+        detail: Engaged residents on anti-crime measures and crime concerns, and produced internal and external outreach videos for Punggol NPC.
       - role: Video Intern
         organisation: Mothership
         dates: Oct 2023 to Jan 2024, and Mar to Apr 2024
@@ -112,14 +117,14 @@ main:
     tools: Premiere Pro, Photoshop, Illustrator, WordPress, Google Analytics.
   contact:
     heading: Get in touch
-    line: I’m looking for internships in community relations, PR and media.
+    line: I’m open to freelance video, writing and photography work.
     email: josiah1712@gmail.com
     copy: Copy
     copyWhat: email address
     copied: Copied
     channels:
       - { label: Instagram, handle: "@josiah.works", href: "https://www.instagram.com/josiah.works" }
-      - { label: Telegram, handle: "@josiah264", href: "https://t.me/josiah264", note: Quickest }
+      - { label: Telegram, handle: "@josiah264", href: "https://t.me/josiah264", note: Fastest reply }
     emailLabel: Email
     links:
       - { label: LinkedIn, href: "https://www.linkedin.com/in/josiah-lee-422417212/" }

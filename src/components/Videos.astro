@@ -9,6 +9,7 @@ import { getSite } from '../lib';
 const { video } = await getSite();
 const videos = (await getCollection('videos')).sort((a, b) => a.data.order - b.data.order);
 const featured = videos.filter((v) => v.data.featured);
+const proof = videos.find((v) => v.data.metrics);
 const rest = videos.filter((v) => !v.data.featured);
 // Upright videos do not fill the wide wall, so it uses the landscape ones.
 const frames = await Promise.all(
@@ -20,16 +21,22 @@ const frames = await Promise.all(
 );
 ---
 <section class="videos" id="work" data-view aria-labelledby="work-heading">
-  <div class="wall">
+  <div class="wall" data-part="wall">
     <canvas data-frames={JSON.stringify(frames)} aria-hidden="true"></canvas>
     <div class="wall-title glass" data-glass><Heading number="02" id="work-heading">{video.heading}</Heading></div>
     <button type="button" class="wall-now glass" data-glass>
       <span class="wall-screen"><img src={frames[0].src} width="640" height="360" alt="" /></span>
-      <span class="wall-caption"><span class="label">{video.nowShowing}</span><strong>{frames[0].title}</strong></span>
+      <span class="wall-caption"><span class="label">{video.nowShowing}</span><strong>{frames[0].title}</strong><span class="wall-go">{video.seeVideo}<svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true"><path d="M0 0l10 6-10 6z" /></svg></span></span>
     </button>
   </div>
-  <div class="block ambient light">
+  <div class="block ambient light" data-part="videos">
   <canvas aria-hidden="true"></canvas>
+  {proof && (
+    <div class="proof">
+      <p><strong>{proof.data.metrics!.items[0].value} {proof.data.metrics!.items[0].label}</strong> <span>{video.proof.replace('{role}', proof.data.role.toLowerCase())}</span></p>
+      <button type="button" class="button button-blue" data-video={proof.id}>{video.seeVideo}</button>
+    </div>
+  )}
   <div class="showing" data-text={video.showing} hidden>
     <p role="status"></p>
     <button type="button" class="button button-blue">{video.showAll.replace('{total}', String(videos.length))}</button>
