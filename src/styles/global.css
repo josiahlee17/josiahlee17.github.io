@@ -103,6 +103,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 118%; 
   transform: translateX(calc(-50% + var(--lean))) rotate(var(--tilt)); transition: transform .4s cubic-bezier(.2, 1.5, .4, 1), padding .4s cubic-bezier(.2, 1.5, .4, 1);
 }
 .island.hovering { padding-block: 9px; }
+/* Firefox paints pale arcs on the ends of tilted glass on sharp screens, so there the bar leans without tilting. */
+@supports (-moz-appearance: none) { .island { transform: translateX(calc(-50% + var(--lean))); } }
 .island > canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 /* A highlight on the rim that follows the cursor */
 .island::after {
@@ -111,7 +113,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 118%; 
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .island.hovering::after { opacity: 1; }
-.drop { position: absolute; left: 0; top: 6px; bottom: 6px; border-radius: 999px; opacity: 0; transition: opacity .2s, top .4s, bottom .4s; }
+.drop { position: absolute; left: 0; top: 6px; bottom: 6px; border-radius: 999px; opacity: 0; transition: opacity .2s, top .4s cubic-bezier(.2, 1.5, .4, 1), bottom .4s cubic-bezier(.2, 1.5, .4, 1); }
+.hovering .drop { top: 9px; bottom: 9px; } /* follows the bar's padding, so drops always match the tabs */
 .drop-active { background: var(--yellow); filter: url(#blur-active); box-shadow: inset 0 1.5px 1px color-mix(in srgb, var(--white) 70%, transparent), inset 0 -8px 14px -8px color-mix(in srgb, var(--white) 60%, transparent), 0 0 16px var(--glow); }
 .has-active .drop-active { opacity: 1; }
 .drop-hover { background: color-mix(in srgb, var(--white) 20%, transparent); filter: url(#blur-hover); box-shadow: inset 0 1.5px 1px color-mix(in srgb, var(--white) 80%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--white) 30%, transparent); }
@@ -189,7 +192,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 118%; 
 .about { background: var(--navy); color: var(--white); overflow: clip; min-height: 100svh; }
 .about .label { color: var(--sky); font-size: 16px; }
 .intro-wrap { max-width: 1240px; margin-left: auto; }
-.intro { margin-top: 18px; font: 800 clamp(25px, 3.5vw, 60px)/1.14 var(--display); font-stretch: 112%; letter-spacing: -.02em; }
+.intro { margin-top: 18px; max-width: 34em; font: 500 clamp(20px, 2vw, 34px)/1.5 var(--display); font-stretch: 100%; text-wrap: pretty; }
 .intro.ready span { color: color-mix(in srgb, var(--sky) 64%, var(--navy)); transition: color .2s; }
 .intro.ready span.lit { color: var(--white); }
 
