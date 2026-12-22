@@ -8,4 +8,5 @@ src/generated/
 # Private: never commit
 source/
 PRD.md
+CLAUDE.md
 checkpoint-*/

@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Videos from '../components/Videos.astro';
 import Contact from '../components/Contact.astro';
+import Guide from '../components/Guide.astro';
 import { getSite } from '../lib';
 const site = await getSite();
 ---
@@ -12,4 +13,5 @@ const site = await getSite();
   <About />
   <Videos />
   <Contact />
+  <Guide />
 </Base>

@@ -155,18 +155,23 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 118%; 
 .hero-copy > * { --from: 180px; animation: rush .55s cubic-bezier(.15, .9, .25, 1) .7s backwards; }
 .hero-copy > :nth-child(2) { animation-delay: .85s; }
 .hero-copy > :nth-child(3) { animation-delay: .95s; }
-.hero-hint { align-self: flex-start; margin-top: auto; display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 20px; }
-.hero-hint button { flex: none; display: grid; place-content: center; width: 44px; height: 44px; border-radius: 999px; transition: background-color .15s, color .15s; }
-.hero-hint button:hover { background: var(--yellow); color: var(--navy); }
-.hero-hint button:focus-visible { outline-offset: -4px; }
-.hero-hint svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.js .hero-hint { transform-origin: calc(100% - 26px) 50%; animation: tip-in .7s cubic-bezier(.2, 1.5, .4, 1) 1.5s backwards; }
-.js .hero-hint button { animation: tip-turn .7s cubic-bezier(.2, 1.4, .4, 1) 1.75s backwards; }
-.js .hero-hint.leaving { animation: tip-out .34s cubic-bezier(.5, -.3, .8, .4) forwards; }
+.tip { display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 20px; }
+.tip button { flex: none; display: grid; place-content: center; width: 44px; height: 44px; border-radius: 999px; transition: background-color .15s, color .15s; }
+.tip button:hover { background: var(--yellow); color: var(--navy); }
+.tip button:focus-visible { outline-offset: -4px; }
+.tip svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.js .tip { transform-origin: calc(100% - 26px) 50%; animation: tip-in .7s cubic-bezier(.2, 1.5, .4, 1) var(--tip-delay, 1.5s) backwards; }
+.js .tip button { animation: tip-turn .7s cubic-bezier(.2, 1.4, .4, 1) calc(var(--tip-delay, 1.5s) + .25s) backwards; }
+.js .tip.leaving { animation: tip-out .34s cubic-bezier(.5, -.3, .8, .4) forwards; }
 @keyframes tip-in { from { opacity: 0; transform: translateY(36px) scale(.7); } 45% { opacity: 1; } }
 @keyframes tip-turn { from { transform: rotate(-180deg) scale(.2); } }
 @keyframes tip-out { 60% { opacity: 1; } to { opacity: 0; transform: scale(.08); } }
-[data-hint=off] .hero-hint, html:not(.js) .hero-hint button { display: none; }
+.hero-hint { align-self: flex-start; margin-top: auto; }
+/* The navigation tip sits over the floating bar and points at it. The grid tip waits until it is closed. */
+.guide { position: fixed; z-index: 5; inset-inline: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 78px); width: fit-content; margin-inline: auto; background: color-mix(in srgb, var(--navy) 84%, transparent); }
+.guide::after { content: ''; position: absolute; left: calc(50% - 11px); top: calc(100% + 3px); width: 22px; height: 12px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.guide strong { color: var(--yellow); }
+[data-hint=off] .hero-hint, [data-guide=off] .guide, .js:not([data-guide=off]) .hero-hint, html:not(.js) .guide, html:not(.js) .tip button { display: none; }
 .hero-line { font: 800 clamp(26px, 2.5vw, 42px)/1.12 var(--display); font-stretch: 112%; letter-spacing: -.015em; margin-bottom: 16px; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
@@ -426,7 +431,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 118%; 
   .hero-copy { position: absolute !important; left: calc(52 * var(--u)); right: var(--gutter); top: calc(64px + 20.4 * var(--u)); margin: 0; }
 }
 
-@media (max-width: 799px) and (max-height: 700px) { .hero-hint { display: none; } }
+/* There, the navigation tip moves under the name, beside the buttons instead of over them. */
+@media (min-width: 1100px) and (max-height: 860px), (min-width: 800px) and (max-height: 760px) and (min-height: 500px) {
+  .guide { --u: min(1vw, max(.5vw, (100svh - 420px) / 20.4)); right: calc(100% - 52 * var(--u) + 16px); margin-right: 0; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 70px); }
+  .guide::after { left: auto; right: 36px; top: calc(100% + 1px); height: 9px; }
+}
+
+@media (max-width: 799px) and (max-height: 700px) {
+  .hero-hint { display: none; }
+  .guide { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }
+  .guide::after { display: none; }
+}
 
 /* Resume reader */
 html:has(.reader[open]) { overflow: hidden; }

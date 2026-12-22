@@ -14,6 +14,10 @@ main:
     - { label: About, href: /#about }
     - { label: Work, href: /#work }
     - { label: Contact, href: /#contact }
+  guide:
+    heading: Getting around
+    text: Use the bar below to open About, Work and Contact.
+    dismiss: Dismiss navigation tip
   hero:
     line: I make videos and work with communities.
     yearOfStudy: Year 1 # the only place to change this each year

@@ -18,6 +18,7 @@ const site = defineCollection({
     resume: link,
     reader: z.object({ download: z.string(), open: z.string(), close: z.string() }),
     nav: z.array(link),
+    guide: z.object({ heading: z.string(), text: z.string(), dismiss: z.string() }),
     hero: z.object({
       line: z.string(),
       yearOfStudy: z.string(),

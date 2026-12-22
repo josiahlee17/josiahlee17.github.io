@@ -1,0 +1,19 @@
+---
+import { getSite } from '../lib';
+const { guide } = await getSite();
+---
+<div class="label tip guide glass" data-glass role="note">
+  <p><strong>{guide.heading}</strong> {guide.text}</p>
+  <button type="button" aria-label={guide.dismiss}><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" /></svg></button>
+</div>
+
+<script>
+  import { closeTip } from '../scripts/tips';
+  const guide = document.querySelector<HTMLElement>('.guide')!;
+  guide.querySelector('button')!.addEventListener('click', () => {
+    closeTip(guide, 'guide', true);
+    document.querySelector<HTMLElement>('.island [aria-current]')?.focus({ preventScroll: true });
+  });
+  // Using the bar shows the tip has done its job.
+  document.querySelectorAll('.island a[data-tab]').forEach((a) => a.addEventListener('click', () => closeTip(guide, 'guide', false)));
+</script>

@@ -26,37 +26,22 @@ const play = m.width + 0.12 * m.em;
       <a class="button button-outline" href={resume.href}>{resume.label}</a>
     </div>
   </div>
-  <div class="label hero-hint glass" data-glass>
+  <div class="label tip hero-hint glass" data-glass>
     <p>{hero.hint}</p>
     <button type="button" aria-label={hero.dismissHint}><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" /></svg></button>
   </div>
 </section>
 
 <script>
-  import { still } from '../scripts/cells';
   import { startField } from '../scripts/field';
+  import { closeTip } from '../scripts/tips';
   const home = document.querySelector<HTMLElement>('#home')!;
   startField(home);
   const hint = home.querySelector<HTMLElement>('.hero-hint')!;
-  const close = hint.querySelector('button')!;
-  close.addEventListener('click', () => {
-    if (hint.classList.contains('leaving')) return;
-    const hide = () => (document.documentElement.dataset.hint = 'off');
-    if (still()) hide();
-    else {
-      // It shrinks into the button, and a wave leaves from the same spot.
-      hint.classList.add('leaving');
-      setTimeout(hide, 340);
-      const r = close.getBoundingClientRect();
-      setTimeout(() => home.dispatchEvent(new MouseEvent('click', { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })), 220);
-    }
+  hint.querySelector('button')!.addEventListener('click', () => {
+    closeTip(hint, 'hint', true);
     const heading = home.querySelector<HTMLElement>('h1')!;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
-    try {
-      localStorage.setItem('hint', 'off'); // Base.astro reads this, so it stays closed next time
-    } catch {
-      // Storage is blocked: it stays closed until the page reloads.
-    }
   });
 </script>
