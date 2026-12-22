@@ -1,0 +1,49 @@
+---
+import { getSite } from '../lib';
+const { nav, navLabel, resume, pause, play } = await getSite();
+---
+<nav class="island glass" data-glass aria-label={navLabel}>
+  <span class="drop drop-active" aria-hidden="true"></span>
+  <span class="drop drop-hover" aria-hidden="true"></span>
+  <canvas aria-hidden="true"></canvas>
+  {nav.map((n) => <a href={n.href} data-tab={n.href.split('#')[1]}><span>{n.label}</span></a>)}
+  <a class="island-resume" href={resume.href}><span>{resume.label}</span></a>
+</nav>
+<button id="motion" class="glass" data-glass type="button" aria-label={pause} data-pause={pause} data-play={play} hidden>
+  <svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M1 0h4v12H1zM7 0h4v12H7z" /><path class="i-play" d="M1 0l11 6-11 6z" /></svg>
+</button>
+<svg id="filters" width="0" height="0" aria-hidden="true">
+  {/* Sideways and vertical motion blur, strongest first */}
+  {[['x1', '20 0'], ['x2', '9 0'], ['x3', '3 0'], ['y1', '0 17'], ['y2', '0 6.5'], ['y3', '0 2'], ['active', '0 0'], ['hover', '0 0']].map(([id, d]) => (
+    <filter id={`blur-${id}`} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation={d} /></filter>
+  ))}
+</svg>
+<canvas id="wipe" aria-hidden="true" hidden></canvas>
+<div id="wipe-word" aria-hidden="true" hidden></div>
+
+<script>
+  import { setPaused } from '../scripts/cells';
+  import { startAmbient } from '../scripts/ambient';
+  import { startGlass } from '../scripts/glass';
+  import { startIsland } from '../scripts/island';
+  import { startViews } from '../scripts/views';
+
+  startIsland();
+  startGlass();
+  startAmbient();
+
+  const button = document.querySelector<HTMLButtonElement>('#motion')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const offer = () => (button.hidden = reduced.matches);
+  offer();
+  reduced.addEventListener('change', offer);
+  button.addEventListener('click', () => {
+    const paused = document.documentElement.classList.toggle('paused');
+    setPaused(paused);
+    button.setAttribute('aria-label', paused ? button.dataset.play! : button.dataset.pause!);
+    document.dispatchEvent(new Event('motionchange'));
+  });
+  // Runs after the sections have set up their own listeners.
+  addEventListener('DOMContentLoaded', startViews);
+  if (document.readyState === 'complete') startViews();
+</script>

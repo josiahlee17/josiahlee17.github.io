@@ -1,0 +1,61 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { getSite } from '../lib';
+import data from '../generated/resume/resume.json';
+const { name, resume, reader: t } = await getSite();
+const files = import.meta.glob<{ default: ImageMetadata }>('../generated/resume/*.png', { eager: true });
+const pages = data.pages.map((p) => ({ ...p, image: files[`../generated/resume/${p.file}`].default }));
+const links = data.pages.flatMap((p) => p.links);
+// Splits a line so the addresses in it can be tapped.
+const split = (text: string) =>
+  links.reduce<{ text: string; href?: string }[]>(
+    (parts, l) => parts.flatMap((p) => {
+      const at = p.href ? -1 : p.text.indexOf(l.label);
+      return at < 0 ? [p] : [{ text: p.text.slice(0, at) }, { text: l.label, href: l.href }, { text: p.text.slice(at + l.label.length) }];
+    }),
+    [{ text }],
+  );
+type Block = { type: string; text: string; detail?: string; date?: string };
+// Bullets that follow each other share one list.
+const blocks = (data.blocks as Block[]).reduce<(Block & { items?: string[] })[]>((all, b) => {
+  const last = all.at(-1);
+  if (b.type !== 'item') all.push(b);
+  else if (last?.items) last.items.push(b.text);
+  else all.push({ type: 'list', text: '', items: [b.text] });
+  return all;
+}, []);
+---
+<dialog id="reader" class="reader" aria-labelledby="reader-title" data-href={resume.href}>
+  <div class="reader-bar">
+    <h2 id="reader-title">{resume.label}</h2>
+    <a class="button button-blue" href={resume.href} download={`${name} ${resume.label}.pdf`}>{t.download}</a>
+    <a class="button button-outline" href={resume.href} data-pdf>{t.open}</a>
+    <button class="button button-white" type="button">{t.close}</button>
+  </div>
+  <div class="reader-page" tabindex="0" role="region" aria-labelledby="reader-title">
+    {/* The picture is for larger screens. Phones show the text, and screen readers always get it. */}
+    <div class="reader-picture">
+      {pages.map((p) => (
+        <div>
+          <Image src={p.image} alt="" widths={[900, 1300, 1786]} sizes="(min-width: 960px) 900px, 94vw" quality={80} />
+          {p.links.map((l) => <a href={l.href} style={l.style} aria-label={l.label}></a>)}
+        </div>
+      ))}
+    </div>
+    <div class="reader-text">
+      {blocks.map((b) =>
+        b.type === 'name' ? <p class="reader-name">{b.text}</p>
+        : b.type === 'heading' ? <h3>{b.text}</h3>
+        : b.items ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+        : b.type === 'row' ? <p class="reader-row"><strong>{b.text}</strong>{b.detail && <span> {b.detail}</span>}{b.date && <span class="reader-date"> {b.date}</span>}</p>
+        : <p>{split(b.text).map((s) => (s.href ? <><a href={s.href}>{s.text}</a><span class="wide-only">{s.text}</span></> : s.text))}</p>
+      )}
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { startReader } from '../scripts/reader';
+  startReader();
+</script>

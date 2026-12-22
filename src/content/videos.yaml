@@ -1,0 +1,107 @@
+"hibiscus-sengkang-south":
+  order: 1
+  title: "Singapore Explained: Why is Hibiscus @ Sengkang South in Hougang?"
+  publisher: "Mothership"
+  length: "1:13"
+  platform: tiktok
+  videoId: "7349132454722112786"
+  url: https://www.tiktok.com/@mothershipsg/video/7349132454722112786
+  role: "Writing, filming, editing"
+  thumbnail: ../assets/videos/hibiscus-sengkang-south.jpg
+  metrics:
+    source: TikTok, as recorded on Josiah’s previous site
+    items:
+      - { value: 235.5k, label: views }
+      - { value: 12.4k, label: likes }
+      - { value: "1,409", label: shares }
+      - { value: "920", label: saves }
+
+"coffee-shop-budget-meals":
+  order: 2
+  title: "Are these HDB coffee shop budget meals worth the price?"
+  publisher: "Mothership"
+  length: "5:14"
+  platform: youtube
+  videoId: "mjYIzyzgIho"
+  url: https://www.youtube.com/watch?v=mjYIzyzgIho
+  role: "Research, writing, filming, editing, hosting, production"
+  thumbnail: ../assets/videos/coffee-shop-budget-meals.jpg
+  featured: true
+
+"2023-moments":
+  order: 3
+  title: "2023’s biggest, wildest, most iconic moments"
+  publisher: "Mothership"
+  length: "4:51"
+  platform: youtube
+  videoId: "OSRfP4tQs2U"
+  url: https://www.youtube.com/watch?v=OSRfP4tQs2U
+  role: "Research, writing, editing, hosting, production"
+  thumbnail: ../assets/videos/2023-moments.jpg
+
+"abalones":
+  order: 4
+  title: "Singapore Explained: Why are abalones so expensive?"
+  publisher: "Mothership"
+  length: "3:46"
+  platform: youtube
+  videoId: "jEVx1567_kU"
+  url: https://www.youtube.com/watch?v=jEVx1567_kU
+  role: "Research, writing, editing, hosting, production"
+  thumbnail: ../assets/videos/abalones.jpg
+
+"country-erasers":
+  order: 5
+  title: "Remember the country eraser game? (Memory Unlocked)"
+  publisher: "Mothership"
+  length: "1:26"
+  platform: youtube
+  videoId: "hoIBPKd1RT0"
+  url: https://www.youtube.com/watch?v=hoIBPKd1RT0
+  role: "Host"
+  thumbnail: ../assets/videos/country-erasers.jpg
+
+"ica-true-crime":
+  order: 6
+  title: "How ICA captured 8 illegal immigrants at Choa Chu Kang Cemetery (True Crime)"
+  publisher: "Mothership, brought to you by the Immigration & Checkpoints Authority"
+  length: "6:03"
+  platform: youtube
+  videoId: "dVR2cSOvQE8"
+  url: https://www.youtube.com/watch?v=dVR2cSOvQE8
+  role: "On camera, lighting setup"
+  thumbnail: ../assets/videos/ica-true-crime.jpg
+
+"brunei-money":
+  order: 7
+  title: "Can you use Brunei money in S’pore?"
+  publisher: "Mothership"
+  length: "2:01"
+  platform: youtube
+  videoId: "K4HphgkNcTg"
+  url: https://www.youtube.com/watch?v=K4HphgkNcTg
+  role: "Editing"
+  thumbnail: ../assets/videos/brunei-money.jpg
+
+"mr-midnight":
+  order: 8
+  title: "Mr Midnight traumatised children everywhere (Memory Unlocked)"
+  publisher: "Mothership"
+  length: "2:02"
+  platform: youtube
+  videoId: "p9BD6JvJhuA"
+  url: https://www.youtube.com/watch?v=p9BD6JvJhuA
+  role: "Host"
+  thumbnail: ../assets/videos/mr-midnight.jpg
+
+"chasing-ghosts":
+  order: 9
+  title: "Chasing Ghosts: The Hunt for Eerie Encounters"
+  publisher: "The UrbanWire"
+  length: "7:15"
+  platform: youtube
+  videoId: "9vLxe7CD-AU"
+  url: https://www.youtube.com/watch?v=9vLxe7CD-AU
+  role: "Filming"
+  thumbnail: ../assets/videos/chasing-ghosts.jpg
+

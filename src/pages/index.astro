@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Videos from '../components/Videos.astro';
+import Contact from '../components/Contact.astro';
+import { getSite } from '../lib';
+const site = await getSite();
+---
+<Base title={site.title} description={site.description} home>
+  <Hero />
+  <About />
+  <Videos />
+  <Contact />
+</Base>

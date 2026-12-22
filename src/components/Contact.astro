@@ -1,0 +1,47 @@
+---
+import Heading from './Heading.astro';
+import { getSite } from '../lib';
+const { contact: c, resume } = await getSite();
+---
+<section class="contact" id="contact" data-view aria-labelledby="contact-heading">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="contact-head" data-clear><Heading number="03" id="contact-heading">{c.heading}</Heading></div>
+  <div class="contact-card glass light" data-glass>
+    <p class="contact-line">{c.line}</p>
+    <dl>
+      <div>
+        <dt class="label">{c.emailLabel}</dt>
+        <dd><a href={`mailto:${c.email}`}>{c.email}</a></dd>
+        <dd><button type="button" id="copy" data-text={c.email} data-copied={c.copied}>{c.copy} <span class="sr-only">{c.copyWhat}</span></button></dd>
+      </div>
+      {c.channels.map((ch) => (
+        <div>
+          <dt class="label">{ch.label}</dt>
+          <dd><a href={ch.href}>{ch.handle}</a></dd>
+          {ch.note && <dd class="tag">{ch.note}</dd>}
+        </div>
+      ))}
+    </dl>
+    <ul>
+      {[...c.links, resume].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { startField } from '../scripts/field';
+  startField(document.querySelector<HTMLElement>('#contact')!);
+  const copy = document.querySelector<HTMLButtonElement>('#copy')!;
+  const label = copy.innerHTML;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.text!);
+      copy.textContent = copy.dataset.copied!;
+    } catch {
+      // No clipboard access: select the address so it can be copied by hand.
+      getSelection()!.selectAllChildren(copy.closest('div')!.querySelector('a')!);
+      return;
+    }
+    setTimeout(() => (copy.innerHTML = label), 2000);
+  });
+</script>

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Heading from './Heading.astro';
+import VideoCard from './VideoCard.astro';
+import Photography from './Photography.astro';
+import { getImage } from 'astro:assets';
+import { getSite } from '../lib';
+const { video } = await getSite();
+const videos = (await getCollection('videos')).sort((a, b) => a.data.order - b.data.order);
+const featured = videos.filter((v) => v.data.featured);
+const rest = videos.filter((v) => !v.data.featured);
+// Upright videos do not fill the wide wall, so it uses the landscape ones.
+const frames = await Promise.all(
+  [...rest, ...featured].filter((v) => v.data.platform === 'youtube' && v.id !== 'abalones').map(async (v) => ({
+    id: v.id,
+    title: v.data.title,
+    src: (await getImage({ src: v.data.thumbnail, width: 640, quality: 72 })).src,
+  })),
+);
+---
+<section class="videos" id="work" data-view aria-labelledby="work-heading">
+  <div class="wall">
+    <canvas data-frames={JSON.stringify(frames)} aria-hidden="true"></canvas>
+    <div class="wall-title glass" data-glass><Heading number="02" id="work-heading">{video.heading}</Heading></div>
+    <button type="button" class="wall-now glass" data-glass>
+      <span class="wall-screen"><img src={frames[0].src} width="640" height="360" alt="" /></span>
+      <span class="wall-caption"><span class="label">{video.nowShowing}</span><strong>{frames[0].title}</strong></span>
+    </button>
+  </div>
+  <div class="block ambient light">
+  <canvas aria-hidden="true"></canvas>
+  <div class="showing" data-text={video.showing} hidden>
+    <p role="status"></p>
+    <button type="button" class="button button-blue">{video.showAll.replace('{total}', String(videos.length))}</button>
+  </div>
+  {featured.map((v) => <VideoCard video={v} featured />)}
+  <div class="video-grid">{rest.map((v) => <VideoCard video={v} />)}</div>
+  </div>
+  <Photography />
+</section>
+
+<script>
+  import { startWorks } from '../scripts/works';
+  startWorks();
+</script>

@@ -1,0 +1,35 @@
+---
+import { getSite } from '../lib';
+import { wordmark } from '../wordmark';
+const { name, hero, resume } = await getSite();
+const m = wordmark(name);
+const play = m.width + 0.12 * m.em;
+---
+<section class="hero" id="home" data-view aria-labelledby="name">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <h1 id="name">
+    <span class="sr-only">{name}</span>
+    <svg viewBox={`0 ${-m.top} ${m.width} ${m.height}`} aria-hidden="true">
+      {m.words.map((w, line) => (
+        <g class="word" transform={`translate(${w.x} ${w.y}) scale(1 -1)`}>
+          {w.glyphs.map((g, i) => <g transform={`translate(${g.x} 0)`}><path class="letter" style={`--i:${line * 3 + i};--from:${((i * 7 + line * 3) % 5 - 2) * 180}px`} d={g.d} /></g>)}
+        </g>
+      ))}
+      <path class="hero-play" d={`M${play} 0V${-m.cap}L${play + 0.9 * m.em} ${-m.cap / 2}z`} />
+    </svg>
+  </h1>
+  <div class="hero-copy" data-clear>
+    <p class="hero-line">{hero.line}</p>
+    <p>{hero.subline}</p>
+    <div class="actions">
+      <a class="button button-white" href={hero.primary.href}>{hero.primary.label}</a>
+      <a class="button button-outline" href={resume.href}>{resume.label}</a>
+    </div>
+  </div>
+  <p class="label hero-hint glass" data-glass>{hero.hint}</p>
+</section>
+
+<script>
+  import { startField } from '../scripts/field';
+  startField(document.querySelector<HTMLElement>('#home')!);
+</script>

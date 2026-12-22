@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import Heading from './Heading.astro';
+import { getSite } from '../lib';
+const { about: a, fullName, video: v } = await getSite();
+const roles = (await getCollection('videos')).map((x) => x.data.role.toLowerCase());
+const skills = a.skills.map((s) => ({
+  ...s,
+  count: s.match ? roles.filter((r) => s.match!.some((m) => r.includes(m))).length : 0,
+}));
+const tools = a.tools.replace(/\.$/, '').split(', ');
+---
+<section class="about block ambient" id="about" data-view aria-labelledby="about-heading">
+  <canvas aria-hidden="true"></canvas>
+  <Heading number="01" id="about-heading">{a.heading}</Heading>
+  <div class="intro-wrap">
+    <p class="label">{fullName}</p>
+    <p class="intro">{a.text.split(' ').map((w) => <><span>{w}</span>{' '}</>)}</p>
+  </div>
+
+  <div class="skills glass">
+    <h3 class="skills-title">{a.skillsHeading}</h3>
+    <div class="skill-list" role="tablist" aria-label={a.skillsHeading} aria-orientation="vertical">
+      {skills.map((s, i) => (
+        <button type="button" role="tab" id={`tab-${s.id}`} data-skill={s.id} aria-controls={`skill-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.name}</button>
+      ))}
+    </div>
+    <canvas class="skill-picture" aria-hidden="true"></canvas>
+    <div class="skill-panels">
+      {skills.map((s) => (
+        <div role="tabpanel" id={`skill-${s.id}`} aria-labelledby={`tab-${s.id}`}>
+          <p class="evidence">{s.evidence}</p>
+          <p class="label">{s.where}</p>
+          {s.count > 0 && (
+            <a class="button button-blue" href="#work" data-match={s.match!.join('|')} data-skill={s.name}>{v.seeVideos.replace('{count}', String(s.count))}</a>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="tools">
+    <h3 class="sr-only">{a.toolsHeading}</h3>
+    <div class="ticker">
+      {[0, 1, 2, 3].map((n) => <ul aria-hidden={n > 0 ? 'true' : undefined}>{tools.map((t) => <li>{t}</li>)}</ul>)}
+    </div>
+  </div>
+
+  <div class="record">
+    <h3>{a.experienceHeading}</h3>
+    <ul>
+      {a.experience.map((e) => (
+        <li>
+          <p class="label">{e.dates}{e.tag && <span class="tag">{e.tag}</span>}</p>
+          <div><h4>{e.role}</h4><p class="place">{e.organisation}</p><p>{e.detail}</p></div>
+        </li>
+      ))}
+    </ul>
+    <h3>{a.educationHeading}</h3>
+    <ul>
+      {a.education.map((e) => (
+        <li>
+          <p class="label">{e.dates}</p>
+          <div><h4>{e.title}</h4><p class="place">{e.place}</p>{e.detail && <p>{e.detail}</p>}</div>
+        </li>
+      ))}
+    </ul>
+    <h3>{a.gamesHeading}</h3>
+    <p class="line">{a.games}</p>
+  </div>
+</section>
+
+<script>
+  import { startIntro, startRows, startSkills } from '../scripts/skills';
+  startIntro();
+  startSkills();
+  startRows();
+</script>

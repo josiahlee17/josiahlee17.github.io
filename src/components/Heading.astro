@@ -1,0 +1,9 @@
+---
+interface Props { number: string; id: string }
+const { number, id } = Astro.props;
+const text = (await Astro.slots.render('default')).trim();
+---
+<div class="heading">
+  <span class="label number">{number}</span>
+  <h2 id={id} data-text={text}><span>{text}</span></h2>
+</div>

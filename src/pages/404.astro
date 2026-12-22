@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSite } from '../lib';
+const { notFound: n, name } = await getSite();
+---
+<Base title={`${n.heading} | ${name}`} description={n.text}>
+  <section class="missing">
+    <p class="missing-code" aria-hidden="true">404</p>
+    <h1>{n.heading}</h1>
+    <p>{n.text}</p>
+    <a class="button button-white" href="/">{n.link}</a>
+  </section>
+</Base>
