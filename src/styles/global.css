@@ -67,36 +67,47 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 118%; 
 @keyframes drop-in { from { transform: translateY(var(--from)) scaleY(1.7); filter: url(#blur-y1); opacity: 0; } 30% { filter: url(#blur-y2); opacity: 1; } 62% { filter: url(#blur-y3); } 90%, to { filter: none; } }
 @keyframes rush-out { from { filter: url(#blur-x3); } 35% { filter: url(#blur-x2); } to { transform: translateX(-70%); filter: url(#blur-x1); opacity: 0; } }
 
-/* Section bar on About and Work: markers that open into labels. The current one is a play sign. */
+/* Section bar on About and Work. Built like the floating bar: rounded drops slide inside an even
+   margin, navy on the open section and blue under the cursor. Its markers open into labels. */
 .side {
-  display: none; position: fixed; z-index: 2; top: 50%; left: max(6px, env(safe-area-inset-left), (var(--gutter) - 44px) / 2); transform: translateY(-50%);
-  padding: 8px 0; border-radius: 22px; overflow: hidden; background: var(--yellow); color: var(--navy); animation: side-in .6s cubic-bezier(.2, 1.4, .4, 1) .6s backwards;
-  box-shadow: inset 0 1.5px 1px color-mix(in srgb, var(--white) 70%, transparent), 0 0 24px var(--glow), 0 10px 28px -8px color-mix(in srgb, var(--navy) 60%, transparent);
+  --inset: 6px; --pad: 11px; --mark: 14px; --round: 18px;
+  display: none; position: fixed; z-index: 2; top: 50%; left: max(6px, env(safe-area-inset-left), (var(--gutter) - 48px) / 2); transform: translateY(-50%);
+  padding: var(--inset); border-radius: calc(var(--round) + var(--inset)); background: var(--yellow); color: var(--navy); animation: side-in .6s cubic-bezier(.2, 1.4, .4, 1) .6s backwards;
+  box-shadow: inset 0 1.5px 1px color-mix(in srgb, var(--white) 75%, transparent), inset 0 -10px 18px -10px color-mix(in srgb, var(--white) 60%, transparent), 0 0 24px var(--glow), 0 10px 28px -8px color-mix(in srgb, var(--navy) 60%, transparent);
 }
 @keyframes side-in { from { transform: translate(-120%, -50%); } }
 .js[data-show=about] .side-about, .js[data-show=work] .side-work { display: block; }
-.side button { position: relative; display: grid; grid-template-columns: 14px 0fr; align-items: center; width: 100%; min-height: 40px; padding: 0 var(--pad, 15px); text-align: left; font: 700 16px/1 var(--display); transition: grid-template-columns .28s cubic-bezier(.2, .9, .2, 1), background-color .15s, color .15s; }
-.side span { overflow: hidden; white-space: nowrap; opacity: 0; padding-block: 4px; transition: opacity .18s; }
-.side i { width: 14px; height: 16px; background: currentColor; clip-path: polygon(22% 25%, 78% 25%, 78% 75%, 22% 75%); transition: clip-path .2s; }
-.side [aria-current] { background: var(--navy); color: var(--yellow); }
-.side [aria-current] i, .side button:hover i { clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%); }
-.side:is(:focus-within, .open) button { grid-template-columns: 14px 1fr; }
-.side:is(:focus-within, .open) span { opacity: 1; padding-left: 14px; }
-@media (hover: hover) {
-  .side:hover button { grid-template-columns: 14px 1fr; }
-  .side:hover span { opacity: 1; padding-left: 14px; }
-  .side button:hover { background: var(--blue); color: var(--white); }
+.side-drop {
+  position: absolute; left: var(--inset); right: var(--inset); top: 0; height: 36px; border-radius: var(--round); transform: translateY(var(--y, 6px)); background: var(--navy);
+  box-shadow: inset 0 1.5px 1px color-mix(in srgb, var(--white) 45%, transparent), inset 0 -8px 14px -8px color-mix(in srgb, var(--white) 35%, transparent);
+  transition: transform .4s cubic-bezier(.2, 1.3, .4, 1), opacity .2s;
 }
-.side button:focus-visible { outline-color: var(--navy); outline-offset: -4px; border-radius: 12px; }
-.side [aria-current]:focus-visible, .side button:hover:focus-visible { outline-color: var(--white); }
+.side-hover { background: var(--blue); opacity: 0; }
+.hovering .side-hover { opacity: 1; }
+.side:has(.on[aria-current]) .side-hover { opacity: 0; } /* the open section keeps its navy drop */
+.side ul { display: grid; gap: 6px; } /* the same as the margin, so the drops never touch */
+.side button { position: relative; display: grid; grid-template-columns: var(--mark) 0fr; align-items: center; width: 100%; height: 36px; padding: 0 var(--pad); border-radius: var(--round); text-align: left; font: 700 16px/1 var(--display); transition: grid-template-columns .28s cubic-bezier(.2, .9, .2, 1), color .15s; }
+.side span { overflow: hidden; white-space: nowrap; opacity: 0; padding-block: 4px; transition: opacity .18s; }
+.side i { width: var(--mark); height: 16px; background: currentColor; clip-path: polygon(22% 25%, 78% 25%, 78% 75%, 22% 75%); transition: clip-path .2s, transform .22s cubic-bezier(.2, 1.4, .4, 1); }
+.side [aria-current] { color: var(--yellow); }
+.side button.on:not([aria-current]) { color: var(--white); }
+.side [aria-current] i, .side button.on i { clip-path: polygon(8% 5%, 100% 50%, 100% 50%, 8% 95%); }
+.side button.on i { transform: scale(1.15); }
+.side:is(:focus-within, .open) button { grid-template-columns: var(--mark) 1fr; }
+.side:is(:focus-within, .open) span { opacity: 1; padding-inline: 12px 4px; }
+@media (hover: hover) {
+  .side:hover button { grid-template-columns: var(--mark) 1fr; }
+  .side:hover span { opacity: 1; padding-inline: 12px 4px; }
+}
+.side button:focus-visible { outline-color: var(--white); outline-offset: -4px; }
 [data-part]:focus { outline: none; }
 @media (max-width: 1349px) {
   /* Closed, it fits in the page margin, so it never covers text. */
-  .side { --pad: 3px; left: env(safe-area-inset-left); border-radius: 0 14px 14px 0; }
-  .side:is(.open, :focus-within) { --pad: 16px; }
-  .side button { min-height: 44px; }
+  .side { --inset: 2px; --pad: 2px; --mark: 12px; --round: 8px; left: env(safe-area-inset-left); border-radius: 0 10px 10px 0; transition: border-radius .28s; }
+  .side:is(.open, :focus-within) { --inset: 6px; --pad: 14px; --round: 22px; border-radius: 0 28px 28px 0; }
+  .side button, .side-drop { height: 44px; }
 }
-@media (max-width: 1349px) and (hover: hover) { .side:hover { --pad: 16px; } }
+@media (max-width: 1349px) and (hover: hover) { .side:hover { --inset: 6px; --pad: 14px; --round: 22px; border-radius: 0 28px 28px 0; } }
 .paused .side { animation: none; }
 
 /* Buttons */

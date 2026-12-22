@@ -9,6 +9,31 @@ export function startSide() {
     const view = document.getElementById(bar.dataset.for!)!;
     const items = [...bar.querySelectorAll('button')].map((button) => ({ button, part: view.querySelector<HTMLElement>(`[data-part=${button.dataset.to}]`)! }));
     const close = () => bar.classList.remove('open');
+    const [active, hover] = bar.querySelectorAll<HTMLElement>('.side-drop');
+    const put = (drop: HTMLElement, button?: HTMLElement | null) => button && drop.style.setProperty('--y', `${button.offsetTop}px`);
+
+    // The blue drop follows the cursor or the keyboard. It appears in place, then slides.
+    const point = (button?: HTMLElement) => {
+      items.forEach((i) => i.button.classList.toggle('on', i.button === button));
+      if (button && !bar.classList.contains('hovering')) {
+        hover.style.transition = 'opacity .2s';
+        put(hover, button);
+        void hover.offsetWidth;
+        hover.style.transition = '';
+      } else put(hover, button);
+      bar.classList.toggle('hovering', !!button);
+    };
+    items.forEach(({ button }) => {
+      button.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && point(button));
+      button.addEventListener('focus', () => button.matches(':focus-visible') && point(button));
+      button.addEventListener('blur', () => !bar.matches(':hover') && point());
+    });
+    bar.addEventListener('pointerleave', () => point());
+    // The margin inside the bar changes as it opens, so the drops are placed again.
+    new ResizeObserver(() => {
+      put(active, bar.querySelector<HTMLElement>('[aria-current]'));
+      put(hover, bar.querySelector<HTMLElement>('.on'));
+    }).observe(bar);
 
     // A chosen section stays marked until the reader scrolls: the last ones cannot all reach the top.
     let chosen: (typeof items)[number] | undefined;
@@ -22,6 +47,7 @@ export function startSide() {
       const passed = items.filter((i) => i.part.getBoundingClientRect().top < innerHeight * 0.25);
       const current = chosen ?? (atEnd ? items.at(-1) : (passed.at(-1) ?? items[0]));
       items.forEach((i) => (i === current ? i.button.setAttribute('aria-current', 'true') : i.button.removeAttribute('aria-current')));
+      put(active, current!.button);
     };
     const queue = () => {
       if (!queued) requestAnimationFrame(mark);
