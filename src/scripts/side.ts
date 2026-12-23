@@ -97,7 +97,7 @@ export function startSide() {
       chosen = item;
       queue();
       part.dispatchEvent(new Event('partopen'));
-      const room = (part.matches('.block, .writing, .photos') ? 0 : 32) + (phone.matches ? 48 : 0); // phones have the menu button up there
+      const room = (part.matches('.block, .writing, .photos') ? 0 : 32) + (phone.matches ? 48 : 0); // clear of the pause button on phones
       const top = item === items[0] ? 0 : part.getBoundingClientRect().top + scrollY - room;
       scrollTo({ top, behavior: still() ? 'instant' : 'smooth' });
       // Keyboard and screen reader users carry on from the section they chose.
