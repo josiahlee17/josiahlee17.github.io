@@ -17,6 +17,10 @@ const grounds: Record<string, [string, string]> = {
 };
 let origin = { x: innerWidth / 2, y: innerHeight - 40 };
 let run = 0;
+// Safari on iOS 26 shows the page behind its bars but cuts fixed layers off there. On touch screens the
+// cover is therefore part of the page (see #wipe in the CSS) and runs this far past both ends of the screen.
+const touch = matchMedia('(pointer: coarse)');
+const BLEED = 160;
 
 function mark(id: string) {
   tabs.forEach((t) => (t.dataset.tab === id ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
@@ -44,12 +48,17 @@ function wipe(id: string) {
   const [ground, ink] = grounds[id];
   const cols = Math.max(10, Math.round(innerWidth / 58));
   const cell = innerWidth / cols;
-  const rows = Math.ceil(innerHeight / cell);
+  const bleed = touch.matches ? BLEED : 0;
+  const tall = innerHeight + bleed * 2;
+  const rows = Math.ceil(tall / cell);
   canvas.width = innerWidth;
-  canvas.height = innerHeight;
+  canvas.height = tall;
+  canvas.style.height = `${tall}px`;
+  const follow = () => (canvas.style.transform = bleed ? `translateY(${scrollY - bleed}px)` : '');
+  follow();
   const ctx = canvas.getContext('2d')!;
-  const reach = Math.hypot(innerWidth, innerHeight) / cell;
-  const from = { x: origin.x / cell, y: origin.y / cell };
+  const reach = Math.hypot(innerWidth, tall) / cell;
+  const from = { x: origin.x / cell, y: (origin.y + bleed) / cell };
   const seed = Math.random() * 90;
   // When each cell turns, 0 to 1. Noise makes the front ragged, like land spreading.
   const turn = (x: number, y: number) =>
@@ -75,6 +84,7 @@ function wipe(id: string) {
       root.classList.remove('covering');
       swap(id, true);
     }
+    follow(); // the swap scrolls to the top
     if (!filling && word.className !== 'show leave') word.className = 'show leave';
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let y = 0; y < rows; y++)
