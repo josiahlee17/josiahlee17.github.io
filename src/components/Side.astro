@@ -9,6 +9,7 @@ const bars = [
 ---
 {bars.map((b) => (
   <nav class={`side side-${b.view}`} aria-label={b.label} data-for={b.view}>
+    <button type="button" class="side-toggle" aria-expanded="false"><i aria-hidden="true"></i><span>{Object.values(b.parts)[0]}</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></button>
     <div class="side-drop" aria-hidden="true"></div>
     <div class="side-drop side-hover" aria-hidden="true"></div>
     <ul>

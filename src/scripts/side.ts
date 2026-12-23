@@ -2,13 +2,21 @@ import { still } from './cells';
 
 /**
  * The section bar on About and Work. It opens on hover or keyboard focus (in the CSS), or with a
- * first tap on touch screens. It scrolls without changing the address, because the hash picks the view.
+ * first tap on tablets. On phones it is a menu button that appears once the page is scrolled. It scrolls without changing the address, because the hash picks the view.
  */
+const phone = matchMedia('(max-width: 799px)');
+
 export function startSide() {
   document.querySelectorAll<HTMLElement>('.side').forEach((bar) => {
     const view = document.getElementById(bar.dataset.for!)!;
-    const items = [...bar.querySelectorAll('button')].map((button) => ({ button, part: view.querySelector<HTMLElement>(`[data-part=${button.dataset.to}]`)! }));
-    const close = () => bar.classList.remove('open');
+    const items = [...bar.querySelectorAll<HTMLButtonElement>('ul button')].map((button) => ({ button, part: view.querySelector<HTMLElement>(`[data-part=${button.dataset.to}]`)! }));
+    const toggle = bar.querySelector<HTMLButtonElement>('.side-toggle')!;
+    const setOpen = (open: boolean) => {
+      bar.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    const close = () => setOpen(false);
+    toggle.addEventListener('click', () => setOpen(!bar.classList.contains('open')));
     const [active, hover] = bar.querySelectorAll<HTMLElement>('.side-drop');
     const put = (drop: HTMLElement, button?: HTMLElement | null) => button && drop.style.setProperty('--y', `${button.offsetTop}px`);
 
@@ -48,6 +56,8 @@ export function startSide() {
       const current = chosen ?? (atEnd ? items.at(-1) : (passed.at(-1) ?? items[0]));
       items.forEach((i) => (i === current ? i.button.setAttribute('aria-current', 'true') : i.button.removeAttribute('aria-current')));
       put(active, current!.button);
+      toggle.querySelector('span')!.textContent = current!.button.textContent;
+      bar.classList.toggle('past', scrollY > 160); // on phones, it waits until the page title has gone
     };
     const queue = () => {
       if (!queued) requestAnimationFrame(mark);
@@ -63,10 +73,10 @@ export function startSide() {
       close();
       queue();
       clearTimeout(peek);
-      if (shown || still()) return;
+      if (shown || still() || phone.matches) return;
       shown = true;
       peek = window.setTimeout(() => {
-        bar.classList.add('open');
+        setOpen(true);
         peek = window.setTimeout(close, 1900);
       }, 1300);
     });
@@ -75,16 +85,20 @@ export function startSide() {
     bar.addEventListener('pointerdown', (e) => (touch = e.pointerType === 'touch'));
     bar.addEventListener('keydown', (e) => {
       touch = false;
-      if (e.key === 'Escape') (document.activeElement as HTMLElement).blur();
+      if (e.key !== 'Escape') return;
+      close();
+      if (phone.matches) toggle.focus();
+      else (document.activeElement as HTMLElement).blur();
     });
     items.forEach((item) => item.button.addEventListener('click', () => {
       const { part } = item;
-      if (touch && !bar.classList.contains('open')) return bar.classList.add('open');
+      if (touch && !bar.classList.contains('open')) return setOpen(true);
       close();
       chosen = item;
       queue();
       part.dispatchEvent(new Event('partopen'));
-      const top = part.dataset.part === items[0].part.dataset.part ? 0 : part.getBoundingClientRect().top + scrollY - (part.matches('.block, .writing, .photos') ? 0 : 32);
+      const room = (part.matches('.block, .writing, .photos') ? 0 : 32) + (phone.matches ? 48 : 0); // phones have the menu button up there
+      const top = item === items[0] ? 0 : part.getBoundingClientRect().top + scrollY - room;
       scrollTo({ top, behavior: still() ? 'instant' : 'smooth' });
       // Keyboard and screen reader users carry on from the section they chose.
       part.tabIndex = -1;
