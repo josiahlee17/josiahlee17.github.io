@@ -61,6 +61,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; font-stretch: 118%; 
 .ambient > canvas { position: sticky; top: 0; z-index: -1; display: block; width: 100vw; height: 100vh; margin: 0 calc(var(--gutter) * -1) -100vh; color: color-mix(in srgb, var(--blue) 34%, var(--navy)); }
 .ambient.light > canvas { color: var(--ice); }
 
+
 .covering main .glass { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* Motion blur */
@@ -565,6 +566,20 @@ html:has(.reader[open]) { overflow: hidden; }
   .reader-text a { display: none; } /* the links on the picture are used instead */
   .reader-text { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 }
+/* Phones: soft shadows and SVG blur are redrawn with every frame behind them, which stutters in Safari. Crisp rims and plain slides instead; the yellow glow stays. */
+@media (max-width: 799px) {
+  :root { --rim: inset 0 1.5px 0 color-mix(in srgb, var(--white) 50%, transparent); }
+  .glass, .side { box-shadow: var(--rim), inset 0 0 0 1px color-mix(in srgb, var(--white) 20%, transparent); }
+  .video-featured { box-shadow: inset 0 0 0 1.5px var(--white); }
+  .button, .side-drop, .island .island-resume { box-shadow: var(--rim); }
+  .button-yellow { box-shadow: var(--rim), 0 0 22px var(--glow-pale); }
+  .drop { filter: none; box-shadow: var(--rim); }
+  .drop-active { box-shadow: var(--rim), 0 0 16px var(--glow); }
+  @keyframes rush { from { transform: translateX(var(--from)); opacity: 0; } 30% { opacity: 1; } }
+  @keyframes drop-in { from { transform: translateY(var(--from)) scaleY(1.7); opacity: 0; } 30% { opacity: 1; } }
+  @keyframes rush-out { to { transform: translateX(-70%); opacity: 0; } }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .row { opacity: 1; }

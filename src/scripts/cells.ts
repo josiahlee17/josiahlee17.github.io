@@ -141,8 +141,8 @@ export function loop(element: Element, fps: number, draw: (seconds: number) => v
   const wake = () => {
     if (!frame && visible && !still()) frame = requestAnimationFrame(tick);
   };
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  new IntersectionObserver((entries) => {
+    visible = entries.at(-1)!.isIntersecting; // a busy phone can deliver several at once, oldest first
     wake();
   }).observe(element);
   reduced.addEventListener('change', wake);

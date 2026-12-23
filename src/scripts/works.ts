@@ -114,6 +114,7 @@ function startWall() {
   let tones = new Uint8Array(); // 0 navy, 1 blue, 2 white
   let last = new Uint8Array();
   let changed = -9;
+  let settled = false; // the picture is complete and nothing is moving over it
   let held = -9; // when someone was last pointing at the screen
   let shown = 0;
   const mouse = matchMedia('(hover: hover)');
@@ -142,6 +143,7 @@ function startWall() {
       return Math.min(2, Math.floor(level) + (level % 1 > step ? 1 : 0));
     });
     changed = now;
+    settled = false;
   }
   function load(i: number) {
     at = (i + frames.length) % frames.length;
@@ -165,6 +167,7 @@ function startWall() {
   };
   function measure() {
     ({ ctx, width, height } = fit(canvas));
+    settled = false;
     if (!width) return;
     cols = width < 600 ? 64 : 132;
     cell = width / cols;
@@ -181,6 +184,9 @@ function startWall() {
       changed = time;
       load(at + 1);
     }
+    const rest = p > 1.05 && !pointer;
+    if (rest && settled) return;
+    settled = rest;
     const paint = [color.navy, color.blue, color.white];
     ctx.fillStyle = color.navy;
     ctx.fillRect(0, 0, width, height);
